@@ -1,4 +1,9 @@
 #!/usr/bin/with-contenv bash
 
-exec \
-    s6-setuidgid abc s6-log n30 -^DEBUG: s10000000 S30000000 T !"gzip -nq9" /config/log/get_iplayer/
+if [[ -z ${LSIO_NON_ROOT_USER} ]]; then
+    exec \
+        s6-setuidgid abc s6-log n30 -^DEBUG: s10000000 S30000000 T !"gzip -nq9" /config/log/get_iplayer/
+else
+    exec \
+        s6-log n30 -^DEBUG: s10000000 S30000000 T !"gzip -nq9" /config/log/get_iplayer/
+fi
