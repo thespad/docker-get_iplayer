@@ -1,6 +1,6 @@
 # syntax=docker/dockerfile:1
 
-FROM mcr.microsoft.com/dotnet/sdk:9.0 AS dotnet-build
+FROM mcr.microsoft.com/dotnet/sdk:11.0 AS dotnet-build
 
 RUN \
   mkdir -p /build && \
@@ -10,7 +10,7 @@ RUN \
   cd SonarrAutoImport/SonarrAutoImport && \
   dotnet build -o /build --os linux-musl
 
-FROM ghcr.io/linuxserver/baseimage-alpine:3.24
+FROM ghcr.io/linuxserver/baseimage-alpine:3.25
 
 # set version label
 ARG BUILD_DATE
@@ -34,7 +34,7 @@ RUN \
     glib-dev \
     zlib-dev && \
   apk add --update --no-cache \
-    dotnet9-runtime \
+    dotnet11-runtime \
     ffmpeg \
     perl-cgi \
     perl-mojolicious \
